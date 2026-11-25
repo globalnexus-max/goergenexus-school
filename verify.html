@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credential Verification | George Nexus Global School</title>
+  <style>
+    :root {
+      --navy: #102542;
+      --gold: #b8963e;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #15803d;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--navy);
+      box-shadow: 0 8px 24px rgba(16, 37, 66, 0.08);
+      padding: 32px 24px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.4rem;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+    .header p {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 10px 12px;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      text-transform: uppercase;
+    }
+    .search-box button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .badge-valid {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--ok);
+      border: 1px solid var(--ok);
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+    .badge-invalid {
+      background: #fee2e2;
+      color: var(--err);
+      border: 1px solid var(--err);
+      font-family: Arial, sans-serif;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+    .record-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+    }
+    .record-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+    .record-table td.label {
+      font-weight: bold;
+      color: var(--navy);
+      width: 38%;
+    }
+    .footer {
+      margin-top: 24px;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>GEORGE NEXUS GLOBAL SCHOOL</h1>
+      <p>STATE OF WYOMING, USA • OFFICIAL CREDENTIAL VERIFICATION</p>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="idInput" placeholder="Enter Credential ID (e.g. GNGS-PPG-2025-0914)" />
+      <button onclick="verifyManual()">Verify</button>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="footer">
+      Official Digital Registry • George Nexus Global School LLC (Wyoming, USA)
+    </div>
+  </div>
+
+  <script>
+    // Yeni tələbələr əlavə etdikcə bu siyahıya sadəcə yeni blok artırın
+    const credentials = {
+      "GNGS-PPG-2025-0914": {
+        holder: "SEHRAN ABDULLAYEV",
+        program: "Executive Certificate in Public Policy & Strategic Governance",
+        duration: "24 Weeks (240 Academic Hours)",
+        period: "May 19, 2025 – Nov 10, 2025",
+        capstone: "Public Infrastructure Reform Proposal (97%)",
+        issued: "November 10, 2025",
+        status: "ACTIVE & VERIFIED"
+      },
+      "GNGS-AIWA-2025-0914": {
+        holder: "SEHRAN ABDULLAYEV",
+        program: "Executive Certificate in Artificial Intelligence & Workflow Automation",
+        duration: "24 Weeks (240 Academic Hours)",
+        period: "May 19, 2025 – Nov 10, 2025",
+        capstone: "Enterprise AI Solutions & Integration (97%)",
+        issued: "November 10, 2025",
+        status: "ACTIVE & VERIFIED"
+      }
+    };
+
+    function renderRecord(rawId) {
+      const id = (rawId || "").trim().toUpperCase();
+      const resultDiv = document.getElementById("result");
+      document.getElementById("idInput").value = id;
+
+      if (!id) {
+        resultDiv.innerHTML = "";
+        return;
+      }
+
+      const data = credentials[id];
+      if (!data) {
+        resultDiv.innerHTML = `<div class="badge-invalid">No matching credential found for ID: <strong>${id}</strong>. Please verify the code and try again.</div>`;
+        return;
+      }
+
+      resultDiv.innerHTML = `
+        <div class="badge-valid">✓ ${data.status}</div>
+        <table class="record-table">
+          <tr><td class="label">Credential ID</td><td><strong>${id}</strong></td></tr>
+          <tr><td class="label">Recipient Name</td><td><strong>${data.holder}</strong></td></tr>
+          <tr><td class="label">Program Title</td><td>${data.program}</td></tr>
+          <tr><td class="label">Academic Load</td><td>${data.duration}</td></tr>
+          <tr><td class="label">Study Period</td><td>${data.period}</td></tr>
+          <tr><td class="label">Capstone & Grade</td><td>${data.capstone}</td></tr>
+          <tr><td class="label">Date of Issue</td><td>${data.issued}</td></tr>
+          <tr><td class="label">Issuing Institution</td><td>George Nexus Global School (Wyoming, USA)</td></tr>
+        </table>
+      `;
+    }
+
+    function verifyManual() {
+      const val = document.getElementById("idInput").value;
+      renderRecord(val);
+    }
+
+    // URL-də ?id=... varsa avtomatik yüklə (QR kod üçün)
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("id")) {
+      renderRecord(params.get("id"));
+    }
+  </script>
+</body>
+</html>
